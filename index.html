@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eeedff">
   <title>Lab Equipment | Lending Dashboard</title>
   <link rel="stylesheet" href="syle.css">
   <script defer src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"
@@ -18,9 +19,9 @@
       <span>Lab Equipment<small>Lending workspace</small></span>
     </a>
     <nav aria-label="Dashboard">
-      <a href="#inventory">Inventory</a>
-      <a href="#withdrawals">Withdrawals</a>
-      <a href="#activity">Activity</a>
+      <a href="#inventory"><span class="glyph glyph-inventory" aria-hidden="true"></span>Inventory</a>
+      <a href="#withdrawals"><span class="glyph glyph-wallet" aria-hidden="true"></span>Withdrawals</a>
+      <a href="#activity"><span class="glyph glyph-activity" aria-hidden="true"></span>Activity</a>
     </nav>
     <p class="project">Roll number <strong>245370</strong></p>
   </aside>
@@ -49,6 +50,12 @@
           <div><dt>Loan period</dt><dd id="loan-period">3 minutes</dd></div>
           <div><dt>Late fee per started minute</dt><dd id="late-fee">0.008 ETH</dd></div>
         </dl>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-orbit"></div>
+          <div class="hero-object">
+            <img src="assets/glass-microscope.webp" width="768" height="768" alt="">
+          </div>
+        </div>
       </section>
 
       <div id="notice" class="notice" hidden>
@@ -59,7 +66,10 @@
       <div class="dashboard">
         <section class="panel" id="inventory" aria-labelledby="inventory-title">
           <div class="panel-heading">
-            <div><h2 id="inventory-title">Inventory</h2><p id="inventory-summary">Browse and manage equipment.</p></div>
+            <div class="panel-title">
+              <span class="panel-icon"><span class="glyph glyph-inventory" aria-hidden="true"></span></span>
+              <div><h2 id="inventory-title">Inventory</h2><p id="inventory-summary">Browse and manage equipment.</p></div>
+            </div>
             <div class="panel-actions">
               <button type="button" class="secondary" id="refresh" hidden>Refresh</button>
               <button type="button" id="add-item" data-write hidden>Add item</button>
@@ -75,7 +85,7 @@
             </select>
           </div>
           <div id="inventory-empty" class="empty">
-            <span class="empty-mark" aria-hidden="true"></span>
+            <span class="empty-mark"><span class="glyph glyph-inventory" aria-hidden="true"></span></span>
             <h3 id="empty-title">Connect to the lab</h3>
             <p id="empty-message">Connect your wallet to view availability and borrow equipment.</p>
           </div>
@@ -88,7 +98,12 @@
         </section>
 
         <section class="panel funds" id="withdrawals" aria-labelledby="withdrawals-title">
-          <div class="panel-heading"><div><h2 id="withdrawals-title">Withdrawals</h2><p>Funds available to your wallet.</p></div></div>
+          <div class="panel-heading">
+            <div class="panel-title">
+              <span class="panel-icon"><span class="glyph glyph-wallet" aria-hidden="true"></span></span>
+              <div><h2 id="withdrawals-title">Withdrawals</h2><p>Funds available to your wallet.</p></div>
+            </div>
+          </div>
           <div class="fund">
             <h3>Refund balance</h3>
             <p class="balance" id="refund">&mdash;</p>
@@ -103,7 +118,12 @@
         </section>
 
         <section class="panel activity" id="activity" aria-labelledby="activity-title">
-          <div class="panel-heading"><div><h2 id="activity-title">Activity</h2><p>Transactions submitted from this page during this visit.</p></div></div>
+          <div class="panel-heading">
+            <div class="panel-title">
+              <span class="panel-icon"><span class="glyph glyph-activity" aria-hidden="true"></span></span>
+              <div><h2 id="activity-title">Activity</h2><p>Transactions submitted from this page during this visit.</p></div>
+            </div>
+          </div>
           <p class="activity-empty" id="activity-empty">No transactions yet.</p>
           <ul class="activity-list" id="activity-list" hidden></ul>
         </section>
