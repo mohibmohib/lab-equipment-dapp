@@ -1,0 +1,10 @@
+# Solidity source and Remix output
+*.sol
+/.deps/
+/artifacts/
+
+# Local dependencies and settings
+/node_modules/
+/.netlify/
+.env
+.env.*

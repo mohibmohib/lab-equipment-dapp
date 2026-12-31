@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Lab Equipment | Lending Dashboard</title>
+  <link rel="stylesheet" href="syle.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"
+    integrity="sha384-NRAZj94DQk3dgtsOZzVYHbYVV1DFkF5QhL5RRxF0ILZLi6OQ7CsMlun748D42JbO" crossorigin="anonymous"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#main">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Lab Equipment<small>Lending workspace</small></span>
+    </a>
+    <nav aria-label="Dashboard">
+      <a href="#inventory">Inventory</a>
+      <a href="#withdrawals">Withdrawals</a>
+      <a href="#activity">Activity</a>
+    </nav>
+    <p class="project">Roll number <strong>245370</strong></p>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <a class="brand mobile-brand" href="#main">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Lab Equipment</span>
+      </a>
+      <span class="topbar-label">Lending dashboard</span>
+      <div class="wallet-area">
+        <span class="network" id="network"><span class="dot" aria-hidden="true"></span><span id="network-name">Sepolia testnet</span></span>
+        <button type="button" id="connect">Connect wallet</button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <h1 id="page-title">Equipment lending</h1>
+          <p>Borrow lab equipment with a refundable deposit and track your return in one place.</p>
+        </div>
+        <dl class="terms">
+          <div><dt>Refundable deposit</dt><dd id="deposit">0.080 ETH</dd></div>
+          <div><dt>Loan period</dt><dd id="loan-period">3 minutes</dd></div>
+          <div><dt>Late fee per started minute</dt><dd id="late-fee">0.008 ETH</dd></div>
+        </dl>
+      </section>
+
+      <div id="notice" class="notice" hidden>
+        <p id="notice-text" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button type="button" class="ghost icon-button" id="dismiss" aria-label="Dismiss message">&times;</button>
+      </div>
+
+      <div class="dashboard">
+        <section class="panel" id="inventory" aria-labelledby="inventory-title">
+          <div class="panel-heading">
+            <div><h2 id="inventory-title">Inventory</h2><p id="inventory-summary">Browse and manage equipment.</p></div>
+            <div class="panel-actions">
+              <button type="button" class="secondary" id="refresh" hidden>Refresh</button>
+              <button type="button" id="add-item" data-write hidden>Add item</button>
+            </div>
+          </div>
+          <div class="filters" id="filters" hidden>
+            <input type="search" id="search" placeholder="Search equipment" aria-label="Search equipment">
+            <select id="filter" aria-label="Filter equipment">
+              <option value="all">All statuses</option>
+              <option value="available">Available</option>
+              <option value="mine">My loans</option>
+              <option value="returns">Return requested</option>
+            </select>
+          </div>
+          <div id="inventory-empty" class="empty">
+            <span class="empty-mark" aria-hidden="true"></span>
+            <h3 id="empty-title">Connect to the lab</h3>
+            <p id="empty-message">Connect your wallet to view availability and borrow equipment.</p>
+          </div>
+          <div id="inventory-table" hidden>
+            <table>
+              <thead><tr><th scope="col">Equipment</th><th scope="col">Status</th><th scope="col">Due</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="items"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel funds" id="withdrawals" aria-labelledby="withdrawals-title">
+          <div class="panel-heading"><div><h2 id="withdrawals-title">Withdrawals</h2><p>Funds available to your wallet.</p></div></div>
+          <div class="fund">
+            <h3>Refund balance</h3>
+            <p class="balance" id="refund">&mdash;</p>
+            <p class="fund-note" id="fund-note">Connect a wallet to view your balance.</p>
+            <button type="button" class="secondary" id="withdraw" data-write hidden>Withdraw refund</button>
+          </div>
+          <div class="fund" id="penalty-row" hidden>
+            <h3>Collected late fees</h3>
+            <p class="balance" id="penalties">&mdash;</p>
+            <button type="button" class="secondary" id="withdraw-penalties" data-write>Withdraw fees</button>
+          </div>
+        </section>
+
+        <section class="panel activity" id="activity" aria-labelledby="activity-title">
+          <div class="panel-heading"><div><h2 id="activity-title">Activity</h2><p>Transactions submitted from this page during this visit.</p></div></div>
+          <p class="activity-empty" id="activity-empty">No transactions yet.</p>
+          <ul class="activity-list" id="activity-list" hidden></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Review borrow</h2>
+      <p class="dialog-description">The deposit is refundable after the lab confirms your return, less any late fees.</p>
+      <dl class="details" id="payment"></dl>
+      <div class="dialog-actions">
+        <button type="submit" class="secondary" value="cancel" autofocus>Cancel</button>
+        <button type="submit" value="pay">Continue to wallet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="item-dialog" aria-labelledby="item-title">
+    <form id="item-form" method="dialog">
+      <h2 id="item-title">Add item</h2>
+      <label for="item-name">Equipment name</label>
+      <input id="item-name" type="text" placeholder="Raspberry Pi kit" maxlength="80" required autofocus>
+      <div class="dialog-actions">
+        <button type="submit" class="secondary" value="cancel" formnovalidate>Cancel</button>
+        <button type="submit" value="save">Continue to wallet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="wallet-dialog" aria-labelledby="wallet-title">
+    <form method="dialog">
+      <h2 id="wallet-title">Connected wallet</h2>
+      <dl class="details" id="wallet-details"></dl>
+      <div class="dialog-actions"><button type="submit" class="secondary" autofocus>Close</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
